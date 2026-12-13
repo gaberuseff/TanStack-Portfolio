@@ -1,0 +1,244 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-spark: var(--spark);
+  --color-spark-foreground: var(--spark-foreground);
+  --font-display: var(--font-display-family);
+  --font-sans: var(--font-sans-family);
+  --font-mono: var(--font-mono-family);
+}
+
+@layer base {
+  /* == Precision Atelier — Common HeroUI Tokens == */
+  :root,
+  :host {
+    /* Primitives */
+    --white: oklch(100% 0 0);
+    --black: oklch(0% 0 0);
+    --snow: oklch(0.985 0.004 160);
+    --eclipse: oklch(0.195 0.009 166);
+
+    /* Spacing & Borders */
+    --spacing: 0.25rem;
+    --border-width: 1px;
+    --field-border-width: 1px;
+    --disabled-opacity: 0.5;
+    --ring-offset-width: 2px;
+
+    /* Layout — Container Widths, Horizontal Gutter & Section Vertical Rhythm */
+    --container-narrow: 48rem; /* 768px */
+    --container-default: 70rem; /* 1120px */
+    --container-wide: 80rem; /* 1280px */
+    --gutter-x: clamp(1.25rem, 4vw, 2.5rem); /* 20px -> 40px */
+    --section-y-sm: clamp(3rem, 6vw, 4.5rem); /* 48px -> 72px */
+    --section-y-md: clamp(4.5rem, 9vw, 7.5rem); /* 72px -> 120px */
+    --section-y-lg: clamp(6rem, 12vw, 9.5rem); /* 96px -> 152px */
+
+    /* Optical Radius Ladder (xs: 2px, sm: 4px, md: 6px, lg: 8px, xl: 12px, 2xl: 16px) */
+    --radius: 0.5rem;
+    --field-radius: calc(var(--radius) * 1.25);
+
+    /* Interactive & Motion Defaults */
+    --cursor-interactive: pointer;
+    --cursor-disabled: not-allowed;
+    --skeleton-animation: shimmer;
+    --tooltip-delay: 500ms;
+    --tooltip-close-delay: 150ms;
+
+    /* Typography — Bilingual Font Stacks (EN -> AR seamless fallback) */
+    --font-display-family:
+      'Bricolage Grotesque Variable', 'IBM Plex Sans Arabic', ui-sans-serif,
+      system-ui, sans-serif;
+    --font-sans-family:
+      'Plus Jakarta Sans Variable', 'IBM Plex Sans Arabic', ui-sans-serif,
+      system-ui, sans-serif;
+    --font-mono-family:
+      'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* == Base Typography == */
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  /* Prevent negative tracking from breaking connected Arabic glyphs */
+  :is([dir='rtl'], :lang(ar)) :is(h1, h2, h3, h4, p, a, button) {
+    letter-spacing: 0 !important;
+  }
+
+  /* == Light Mode — Mineral Drafting Paper == */
+  :root,
+  .light,
+  .default,
+  [data-theme='light'],
+  [data-theme='default'],
+  :host(.light),
+  :host(.default),
+  :host([data-theme='light']),
+  :host([data-theme='default']) {
+    color-scheme: light;
+
+    /* Base Colors */
+    --background: oklch(0.973 0.004 145); /* #F6F7F5 */
+    --foreground: oklch(0.195 0.009 166); /* #111615 */
+
+    /* Surfaces */
+    --surface: var(--white); /* #FFFFFF */
+    --surface-foreground: var(--foreground);
+
+    --surface-secondary: oklch(0.948 0.006 145); /* #ECEFEA */
+    --surface-secondary-foreground: var(--foreground);
+
+    --surface-tertiary: oklch(0.925 0.008 150); /* #E4E9E5 */
+    --surface-tertiary-foreground: var(--foreground);
+
+    /* Overlays */
+    --overlay: var(--white);
+    --overlay-foreground: var(--foreground);
+
+    /* Muted & Default */
+    --muted: oklch(0.478 0.015 166); /* #56615D */
+    --default: oklch(0.935 0.007 150);
+    --default-foreground: var(--foreground);
+
+    /* Signature Accent — Architectural Viridian */
+    --accent: oklch(0.435 0.095 166); /* #0E5E49 */
+    --accent-foreground: var(--snow); /* #F7FAF8 */
+
+    /* Rare Secondary Highlight — Burnished Brass */
+    --spark: oklch(0.62 0.13 78); /* #B87D18 */
+    --spark-foreground: var(--snow);
+
+    /* Form Fields */
+    --field-background: var(--surface);
+    --field-foreground: var(--foreground);
+    --field-placeholder: var(--muted);
+    --field-border: var(--border);
+
+    /* Status Colors */
+    --success: oklch(0.56 0.135 158);
+    --success-foreground: var(--snow);
+
+    --warning: oklch(0.75 0.145 78);
+    --warning-foreground: var(--foreground);
+
+    --danger: oklch(0.58 0.21 24);
+    --danger-foreground: var(--snow);
+
+    /* Component & Misc Colors */
+    --segment: var(--surface);
+    --segment-foreground: var(--foreground);
+
+    --border: oklch(0.905 0.008 155); /* #DDE2DE */
+    --separator: oklch(0.922 0.007 155);
+    --focus: var(--accent);
+    --link: var(--accent);
+    --backdrop: rgba(17, 22, 21, 0.45);
+
+    /* Shadows */
+    --surface-shadow:
+      0 0 0 1px rgba(17, 22, 21, 0.05), 0 1px 2px 0 rgba(17, 22, 21, 0.04),
+      0 10px 28px -14px rgba(17, 22, 21, 0.08);
+    --overlay-shadow:
+      0 0 0 1px rgba(17, 22, 21, 0.06), 0 4px 12px -2px rgba(17, 22, 21, 0.08),
+      0 16px 32px -8px rgba(17, 22, 21, 0.12);
+    --field-shadow: 0 1px 2px 0 rgba(17, 22, 21, 0.03);
+  }
+
+  /* == Dark Mode — Obsidian Drafting Slate == */
+  .dark,
+  [data-theme='dark'],
+  :host(.dark),
+  :host([data-theme='dark']) {
+    color-scheme: dark;
+
+    /* Base Colors */
+    --background: oklch(0.165 0.008 166); /* #0C100F */
+    --foreground: oklch(0.958 0.006 160); /* #EFF3F1 */
+
+    /* Surfaces */
+    --surface: oklch(0.21 0.01 166); /* #131917 */
+    --surface-foreground: var(--foreground);
+
+    --surface-secondary: oklch(0.255 0.012 166); /* #1B2320 */
+    --surface-secondary-foreground: var(--foreground);
+
+    --surface-tertiary: oklch(0.295 0.013 166);
+    --surface-tertiary-foreground: var(--foreground);
+
+    /* Overlays */
+    --overlay: oklch(0.225 0.011 166);
+    --overlay-foreground: var(--foreground);
+
+    /* Muted & Default */
+    --muted: oklch(0.68 0.015 166); /* #8E9C97 */
+    --default: oklch(0.265 0.012 166);
+    --default-foreground: var(--foreground);
+
+    /* Signature Accent — Luminous Jade */
+    --accent: oklch(0.71 0.13 166); /* #26B88D */
+    --accent-foreground: oklch(0.18 0.03 166); /* #061A14 */
+
+    /* Rare Secondary Highlight — Warm Brass */
+    --spark: oklch(0.78 0.13 82); /* #E2AD46 */
+    --spark-foreground: oklch(0.18 0.03 82);
+
+    /* Form Fields */
+    --field-background: var(--surface);
+    --field-foreground: var(--foreground);
+    --field-placeholder: var(--muted);
+    --field-border: var(--border);
+
+    /* Status Colors */
+    --success: oklch(0.72 0.15 158);
+    --success-foreground: oklch(0.18 0.03 166);
+
+    --warning: oklch(0.8 0.14 80);
+    --warning-foreground: oklch(0.18 0.03 80);
+
+    --danger: oklch(0.63 0.2 24);
+    --danger-foreground: var(--snow);
+
+    /* Component & Misc Colors */
+    --segment: oklch(0.32 0.014 166);
+    --segment-foreground: var(--foreground);
+
+    --border: oklch(0.295 0.014 166); /* #232D2A */
+    --separator: oklch(0.26 0.012 166);
+    --focus: var(--accent);
+    --link: var(--accent);
+    --backdrop: rgba(6, 10, 9, 0.68);
+
+    /* Shadows (1px ring + top inner sheen for crisp dark elevation) */
+    --surface-shadow:
+      0 0 0 1px rgba(239, 243, 241, 0.07),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.45);
+    --overlay-shadow:
+      0 0 0 1px rgba(239, 243, 241, 0.1),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 16px 36px -8px rgba(0, 0, 0, 0.6);
+    --field-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+  }
+}
