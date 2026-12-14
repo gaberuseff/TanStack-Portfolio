@@ -13,7 +13,7 @@ const maxWidths: Record<ContainerSize, string> = {
 }
 
 export function Container({
-  size = 'default',
+  size = 'wide',
   className,
   children,
   ...props

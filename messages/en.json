@@ -1,5 +1,13 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
+  "brand_name": "Gaber Usef",
+  "nav_home": "Home",
+  "nav_projects": "Projects",
+  "nav_about": "About",
+  "nav_contact": "Contact",
+  "nav_primary_label": "Primary navigation",
+  "nav_menu_open": "Open menu",
+  "nav_menu_close": "Close menu",
   "hero_headline": "Frontend engineer building fast, durable web products.",
   "hero_bio": "I design and engineer resilient interfaces and full-stack applications, turning complex product requirements into clear, high-performance software built to last.",
   "hero_cta_work": "View selected work",
@@ -9,5 +17,12 @@
   "hero_spec_location_label": "Location",
   "hero_spec_location_value": "Giza, Egypt",
   "hero_spec_stack_label": "Core stack",
-  "hero_spec_links_label": "Links"
+  "hero_spec_links_label": "Links",
+  "footer_tagline": "Frontend Engineer, Giza, Egypt",
+  "footer_availability": "Available for select work",
+  "footer_pages_heading": "Pages",
+  "footer_connect_heading": "Connect",
+  "footer_rights": "© {year} Gaber Youssef. All rights reserved.",
+  "footer_back_to_top": "Back to top",
+  "theme_toggle_label": "Toggle color theme"
 }
