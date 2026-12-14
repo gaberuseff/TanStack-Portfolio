@@ -9,30 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WebsiteRouteRouteImport } from './routes/_website/route'
 import { Route as WebsiteIndexRouteImport } from './routes/_website/index'
 import { Route as WebsiteAboutIndexRouteImport } from './routes/_website/about.index'
 import { Route as WebsiteContactsIndexRouteImport } from './routes/_website/contacts.index'
 import { Route as WebsiteProjectsIndexRouteImport } from './routes/_website/projects.index'
 
-const WebsiteIndexRoute = WebsiteIndexRouteImport.update({
-  id: '/_website/',
-  path: '/',
+const WebsiteRouteRoute = WebsiteRouteRouteImport.update({
+  id: '/_website',
   getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteIndexRoute = WebsiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WebsiteRouteRoute,
 } as any)
 const WebsiteAboutIndexRoute = WebsiteAboutIndexRouteImport.update({
-  id: '/_website/about/',
+  id: '/about/',
   path: '/about/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => WebsiteRouteRoute,
 } as any)
 const WebsiteContactsIndexRoute = WebsiteContactsIndexRouteImport.update({
-  id: '/_website/contacts/',
+  id: '/contacts/',
   path: '/contacts/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => WebsiteRouteRoute,
 } as any)
 const WebsiteProjectsIndexRoute = WebsiteProjectsIndexRouteImport.update({
-  id: '/_website/projects/',
+  id: '/projects/',
   path: '/projects/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => WebsiteRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -49,6 +54,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_website': typeof WebsiteRouteRouteWithChildren
   '/_website/': typeof WebsiteIndexRoute
   '/_website/about/': typeof WebsiteAboutIndexRoute
   '/_website/contacts/': typeof WebsiteContactsIndexRoute
@@ -61,6 +67,7 @@ export interface FileRouteTypes {
   to: '/' | '/about' | '/contacts' | '/projects'
   id:
     | '__root__'
+    | '/_website'
     | '/_website/'
     | '/_website/about/'
     | '/_website/contacts/'
@@ -68,50 +75,69 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  WebsiteIndexRoute: typeof WebsiteIndexRoute
-  WebsiteAboutIndexRoute: typeof WebsiteAboutIndexRoute
-  WebsiteContactsIndexRoute: typeof WebsiteContactsIndexRoute
-  WebsiteProjectsIndexRoute: typeof WebsiteProjectsIndexRoute
+  WebsiteRouteRoute: typeof WebsiteRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_website': {
+      id: '/_website'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof WebsiteRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_website/': {
       id: '/_website/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof WebsiteIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof WebsiteRouteRoute
     }
     '/_website/about/': {
       id: '/_website/about/'
       path: '/about'
       fullPath: '/about/'
       preLoaderRoute: typeof WebsiteAboutIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof WebsiteRouteRoute
     }
     '/_website/contacts/': {
       id: '/_website/contacts/'
       path: '/contacts'
       fullPath: '/contacts/'
       preLoaderRoute: typeof WebsiteContactsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof WebsiteRouteRoute
     }
     '/_website/projects/': {
       id: '/_website/projects/'
       path: '/projects'
       fullPath: '/projects/'
       preLoaderRoute: typeof WebsiteProjectsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof WebsiteRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
+interface WebsiteRouteRouteChildren {
+  WebsiteIndexRoute: typeof WebsiteIndexRoute
+  WebsiteAboutIndexRoute: typeof WebsiteAboutIndexRoute
+  WebsiteContactsIndexRoute: typeof WebsiteContactsIndexRoute
+  WebsiteProjectsIndexRoute: typeof WebsiteProjectsIndexRoute
+}
+
+const WebsiteRouteRouteChildren: WebsiteRouteRouteChildren = {
   WebsiteIndexRoute: WebsiteIndexRoute,
   WebsiteAboutIndexRoute: WebsiteAboutIndexRoute,
   WebsiteContactsIndexRoute: WebsiteContactsIndexRoute,
   WebsiteProjectsIndexRoute: WebsiteProjectsIndexRoute,
+}
+
+const WebsiteRouteRouteWithChildren = WebsiteRouteRoute._addFileChildren(
+  WebsiteRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  WebsiteRouteRoute: WebsiteRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

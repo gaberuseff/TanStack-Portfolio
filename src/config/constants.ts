@@ -21,14 +21,21 @@ export const CONTACT = {
 } as const
 
 export const SOCIAL_LINKS = {
-  github: 'https://github.com/username',
-  linkedin: 'https://linkedin.com/in/username',
-  x: 'https://x.com/username',
+  github: 'https://github.com/gaberuseff',
+  linkedin: 'https://linkedin.com/in/gaberuseff',
+  x: 'https://x.com/gaberuseff',
 } as const
 
 export const HERO_QUICK_LINKS: QuickLink[] = [
   { label: 'GitHub', href: SOCIAL_LINKS.github, external: true },
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, external: true },
   { label: 'Resume', href: RESUME_URL, external: true },
+  { label: 'Email', href: `mailto:${CONTACT.email}` },
+]
+
+export const FOOTER_CONNECT_LINKS: QuickLink[] = [
+  { label: 'GitHub', href: SOCIAL_LINKS.github, external: true },
+  { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, external: true },
+  { label: 'X', href: SOCIAL_LINKS.x, external: true },
   { label: 'Email', href: `mailto:${CONTACT.email}` },
 ]
