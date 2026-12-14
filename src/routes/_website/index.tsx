@@ -7,7 +7,7 @@ export const Route = createFileRoute('/_website/')({ component: App })
 function App() {
   return (
     <main className="flex min-h-screen flex-col">
-      <Section spacing="lg" aria-labelledby="hero-heading">
+      <Section spacing="lg" contained={false} aria-labelledby="hero-heading">
         <Hero />
       </Section>
     </main>
