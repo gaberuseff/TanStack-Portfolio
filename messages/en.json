@@ -1,0 +1,13 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "hero_headline": "Frontend engineer building fast, durable web products.",
+  "hero_bio": "I design and engineer resilient interfaces and full-stack applications, turning complex product requirements into clear, high-performance software built to last.",
+  "hero_cta_work": "View selected work",
+  "hero_cta_contact": "Get in touch",
+  "hero_spec_focus_label": "Focus",
+  "hero_spec_focus_value": "Frontend Web Engineering",
+  "hero_spec_location_label": "Location",
+  "hero_spec_location_value": "Giza, Egypt",
+  "hero_spec_stack_label": "Core stack",
+  "hero_spec_links_label": "Links"
+}

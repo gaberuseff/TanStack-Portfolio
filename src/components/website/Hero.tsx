@@ -1,16 +1,37 @@
-import { HERO_QUICK_LINKS, HERO_SPECS, PROFILE } from '#/config/constants'
+import { Container } from '#/components/layout'
+import { CORE_STACK, HERO_QUICK_LINKS } from '#/config/constants'
+import { m } from '#/paraglide/messages'
 import { Separator, buttonVariants } from '@heroui/react'
 import { Link } from '@tanstack/react-router'
 
 function Hero() {
+  const specs = [
+    {
+      key: 'focus',
+      label: m.hero_spec_focus_label(),
+      value: m.hero_spec_focus_value(),
+    },
+    {
+      key: 'location',
+      label: m.hero_spec_location_label(),
+      value: m.hero_spec_location_value(),
+    },
+    {
+      key: 'stack',
+      label: m.hero_spec_stack_label(),
+      value: CORE_STACK.join(', '),
+      ltr: true,
+    },
+  ]
+
   return (
-    <div>
+    <Container>
       <div className="max-w-5xl">
         <h1
           id="hero-heading"
           className="text-[clamp(2.625rem,6vw,4.75rem)] leading-[1.03] font-bold tracking-[-0.035em] text-foreground text-balance"
         >
-          {PROFILE.headline}
+          {m.hero_headline()}
         </h1>
       </div>
 
@@ -19,7 +40,7 @@ function Hero() {
       <div className="grid grid-cols-1 gap-10 pt-8 md:pt-10 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col justify-between gap-8 lg:col-span-7">
           <p className="max-w-[54ch] text-base leading-[1.65] text-muted sm:text-lg">
-            {PROFILE.bio}
+            {m.hero_bio()}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -27,32 +48,32 @@ function Hero() {
               to="/projects"
               className={buttonVariants({ variant: 'primary', size: 'lg' })}
             >
-              View selected work
+              {m.hero_cta_work()}
             </Link>
             <Link
               to="/contacts"
               className={buttonVariants({ variant: 'outline', size: 'lg' })}
             >
-              Get in touch
+              {m.hero_cta_contact()}
             </Link>
           </div>
         </div>
 
         <dl className="divide-y divide-separator border-t border-separator lg:col-span-5 lg:border-t-0">
-          {HERO_SPECS.map((item) => (
+          {specs.map((item) => (
             <div
-              key={item.label}
+              key={item.key}
               className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3.5 first:pt-3.5 lg:first:pt-0"
             >
               <dt className="text-sm text-muted">{item.label}</dt>
               <dd className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-medium text-foreground">
-                <span>{item.value}</span>
+                <span dir={item.ltr ? 'ltr' : undefined}>{item.value}</span>
               </dd>
             </div>
           ))}
 
           <div className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3.5">
-            <dt className="text-sm text-muted">Links</dt>
+            <dt className="text-sm text-muted">{m.hero_spec_links_label()}</dt>
             <dd className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-medium">
               {HERO_QUICK_LINKS.map((link) => (
                 <a
@@ -69,7 +90,7 @@ function Hero() {
           </div>
         </dl>
       </div>
-    </div>
+    </Container>
   )
 }
 

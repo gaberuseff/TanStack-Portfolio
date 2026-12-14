@@ -1,0 +1,13 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "hero_headline": "مهندس واجهات أمامية أبني منتجات ويب سريعة ومتينة.",
+  "hero_bio": "أصمم وأطوّر واجهات مستخدم مرنة وتطبيقات ويب متكاملة، أحوّل المتطلبات المعقدة إلى برمجيات واضحة وعالية الأداء تدوم على المدى الطويل.",
+  "hero_cta_work": "استعرض الأعمال",
+  "hero_cta_contact": "تواصل معي",
+  "hero_spec_focus_label": "التخصص",
+  "hero_spec_focus_value": "هندسة الواجهات الأمامية للويب",
+  "hero_spec_location_label": "الموقع",
+  "hero_spec_location_value": "الجيزة، مصر",
+  "hero_spec_stack_label": "التقنيات",
+  "hero_spec_links_label": "الروابط"
+}
