@@ -71,6 +71,11 @@
     font-family: var(--font-sans);
   }
 
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
   h1,
   h2,
   h3 {

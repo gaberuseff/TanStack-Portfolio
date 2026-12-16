@@ -5,9 +5,10 @@ import { Button, Separator } from '@heroui/react'
 import { Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Link } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import LanguageSwitcher from './LanguageSwitcher'
 import ThemeToggle from './ThemeToggle'
+import Logo from './Logo'
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -19,35 +20,13 @@ function Header() {
     { to: '/contacts', label: m.nav_contact() },
   ] as const
 
-  useEffect(() => {
-    if (!isMenuOpen) return
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false)
-    }
-
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isMenuOpen])
-
   const closeMenu = () => setIsMenuOpen(false)
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-separator bg-background/85 backdrop-blur-md">
         <Container className="flex h-16 items-center justify-between gap-4">
-          <Link
-            to="/"
-            onClick={closeMenu}
-            className="font-display text-lg font-bold tracking-tight text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-          >
-            <span>{m.brand_name()}</span>
-          </Link>
+          <Logo onClick={closeMenu} />
 
           <nav
             aria-label={m.nav_primary_label()}
