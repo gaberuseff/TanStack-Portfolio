@@ -1,8 +1,14 @@
+import profileImage from '#/assets/gaberusef.webp'
+import Logo from '#/assets/logo.webp'
+
 export interface QuickLink {
   label: string
   href: string
   external?: boolean
 }
+
+export const PROFILE_IMAGE = profileImage
+export const BRAND_LOGO = Logo
 
 export const CORE_STACK = [
   'React',
