@@ -11,9 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebsiteRouteRouteImport } from './routes/_website/route'
 import { Route as WebsiteIndexRouteImport } from './routes/_website/index'
-import { Route as WebsiteAboutIndexRouteImport } from './routes/_website/about.index'
 import { Route as WebsiteContactsIndexRouteImport } from './routes/_website/contacts.index'
-import { Route as WebsiteProjectsIndexRouteImport } from './routes/_website/projects.index'
+import { Route as WebsiteProjectsIndexRouteImport } from './routes/_website/projects/index'
+import { Route as WebsiteProjectsSlugIndexRouteImport } from './routes/_website/projects/$slug/index'
 
 const WebsiteRouteRoute = WebsiteRouteRouteImport.update({
   id: '/_website',
@@ -22,11 +22,6 @@ const WebsiteRouteRoute = WebsiteRouteRouteImport.update({
 const WebsiteIndexRoute = WebsiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => WebsiteRouteRoute,
-} as any)
-const WebsiteAboutIndexRoute = WebsiteAboutIndexRouteImport.update({
-  id: '/about/',
-  path: '/about/',
   getParentRoute: () => WebsiteRouteRoute,
 } as any)
 const WebsiteContactsIndexRoute = WebsiteContactsIndexRouteImport.update({
@@ -39,39 +34,45 @@ const WebsiteProjectsIndexRoute = WebsiteProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => WebsiteRouteRoute,
 } as any)
+const WebsiteProjectsSlugIndexRoute =
+  WebsiteProjectsSlugIndexRouteImport.update({
+    id: '/projects/$slug/',
+    path: '/projects/$slug/',
+    getParentRoute: () => WebsiteRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof WebsiteIndexRoute
-  '/about/': typeof WebsiteAboutIndexRoute
   '/contacts/': typeof WebsiteContactsIndexRoute
   '/projects/': typeof WebsiteProjectsIndexRoute
+  '/projects/$slug/': typeof WebsiteProjectsSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof WebsiteIndexRoute
-  '/about': typeof WebsiteAboutIndexRoute
   '/contacts': typeof WebsiteContactsIndexRoute
   '/projects': typeof WebsiteProjectsIndexRoute
+  '/projects/$slug': typeof WebsiteProjectsSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_website': typeof WebsiteRouteRouteWithChildren
   '/_website/': typeof WebsiteIndexRoute
-  '/_website/about/': typeof WebsiteAboutIndexRoute
   '/_website/contacts/': typeof WebsiteContactsIndexRoute
   '/_website/projects/': typeof WebsiteProjectsIndexRoute
+  '/_website/projects/$slug/': typeof WebsiteProjectsSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about/' | '/contacts/' | '/projects/'
+  fullPaths: '/' | '/contacts/' | '/projects/' | '/projects/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contacts' | '/projects'
+  to: '/' | '/contacts' | '/projects' | '/projects/$slug'
   id:
     | '__root__'
     | '/_website'
     | '/_website/'
-    | '/_website/about/'
     | '/_website/contacts/'
     | '/_website/projects/'
+    | '/_website/projects/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,13 +95,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebsiteIndexRouteImport
       parentRoute: typeof WebsiteRouteRoute
     }
-    '/_website/about/': {
-      id: '/_website/about/'
-      path: '/about'
-      fullPath: '/about/'
-      preLoaderRoute: typeof WebsiteAboutIndexRouteImport
-      parentRoute: typeof WebsiteRouteRoute
-    }
     '/_website/contacts/': {
       id: '/_website/contacts/'
       path: '/contacts'
@@ -115,21 +109,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WebsiteProjectsIndexRouteImport
       parentRoute: typeof WebsiteRouteRoute
     }
+    '/_website/projects/$slug/': {
+      id: '/_website/projects/$slug/'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug/'
+      preLoaderRoute: typeof WebsiteProjectsSlugIndexRouteImport
+      parentRoute: typeof WebsiteRouteRoute
+    }
   }
 }
 
 interface WebsiteRouteRouteChildren {
   WebsiteIndexRoute: typeof WebsiteIndexRoute
-  WebsiteAboutIndexRoute: typeof WebsiteAboutIndexRoute
   WebsiteContactsIndexRoute: typeof WebsiteContactsIndexRoute
   WebsiteProjectsIndexRoute: typeof WebsiteProjectsIndexRoute
+  WebsiteProjectsSlugIndexRoute: typeof WebsiteProjectsSlugIndexRoute
 }
 
 const WebsiteRouteRouteChildren: WebsiteRouteRouteChildren = {
   WebsiteIndexRoute: WebsiteIndexRoute,
-  WebsiteAboutIndexRoute: WebsiteAboutIndexRoute,
   WebsiteContactsIndexRoute: WebsiteContactsIndexRoute,
   WebsiteProjectsIndexRoute: WebsiteProjectsIndexRoute,
+  WebsiteProjectsSlugIndexRoute: WebsiteProjectsSlugIndexRoute,
 }
 
 const WebsiteRouteRouteWithChildren = WebsiteRouteRoute._addFileChildren(

@@ -1,25 +1,25 @@
 import { Container } from '#/components/layout'
 import { m } from '#/paraglide/messages'
 
-function HowIWork() {
-  const steps = [
-    {
-      number: '01',
-      title: m.process_step_1_title(),
-      description: m.process_step_1_desc(),
-    },
-    {
-      number: '02',
-      title: m.process_step_2_title(),
-      description: m.process_step_2_desc(),
-    },
-    {
-      number: '03',
-      title: m.process_step_3_title(),
-      description: m.process_step_3_desc(),
-    },
-  ]
+const STEPS = [
+  {
+    number: '01',
+    title: m.process_step_1_title,
+    description: m.process_step_1_desc,
+  },
+  {
+    number: '02',
+    title: m.process_step_2_title,
+    description: m.process_step_2_desc,
+  },
+  {
+    number: '03',
+    title: m.process_step_3_title,
+    description: m.process_step_3_desc,
+  },
+] as const
 
+function HowIWork() {
   return (
     <Container>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -39,7 +39,7 @@ function HowIWork() {
 
         {/* Ordered process steps */}
         <ol className="divide-y divide-separator border-t border-separator lg:col-span-8 lg:border-t-0">
-          {steps.map((step) => (
+          {STEPS.map((step) => (
             <li
               key={step.number}
               className="grid grid-cols-1 gap-2 py-7 first:pt-7 sm:grid-cols-[3.5rem_1fr] sm:items-baseline sm:gap-6 lg:first:pt-0"
@@ -49,10 +49,10 @@ function HowIWork() {
               </span>
               <div className="space-y-2">
                 <h3 className="text-lg font-semibold text-foreground">
-                  {step.title}
+                  {step.title()}
                 </h3>
                 <p className="max-w-[54ch] text-base leading-[1.65] text-muted">
-                  {step.description}
+                  {step.description()}
                 </p>
               </div>
             </li>

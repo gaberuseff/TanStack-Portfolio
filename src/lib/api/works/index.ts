@@ -1,2 +1,2 @@
-export { getSelectedWorks } from './works.api'
-export type { SelectedWork } from './works.api'
+export { getSelectedWorks, getWorkBySlug, getWorks } from './works.api'
+export type { SelectedWork, WorkDetail } from './works.api'
