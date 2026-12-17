@@ -1,12 +1,13 @@
 import { Container } from '#/components/layout'
+import { EmptyState, ErrorState } from '#/components/ui'
 import { m } from '#/paraglide/messages'
-import { Button, Card, buttonVariants } from '@heroui/react'
-import { ArrowRight02Icon, RefreshIcon } from '@hugeicons/core-free-icons'
+import { buttonVariants } from '@heroui/react'
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Link } from '@tanstack/react-router'
 import { useSelectedWorks } from '../hooks/useSelectedWorks'
 import WorkCard from './WorkCard'
-import WorkCardSkeleton from './WorkCardSkeleton'
+import WorksListSkeleton from './WorksListSkeleton'
 
 function SelectedWorks() {
   const { data: works, isPending, isError, refetch } = useSelectedWorks()
@@ -42,47 +43,19 @@ function SelectedWorks() {
         </div>
 
         {/* Loading State */}
-        {isPending && (
-          <div className="divide-y divide-separator border-y border-separator">
-            {[0, 1, 2].map((item) => (
-              <div key={item} className="py-8 md:py-12">
-                <WorkCardSkeleton reversed={item % 2 === 1} />
-              </div>
-            ))}
-          </div>
-        )}
+        {isPending && <WorksListSkeleton count={3} />}
 
         {/* Error State */}
         {!isPending && isError && (
-          <Card>
-            <Card.Content className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-              <p className="text-sm font-medium text-muted">
-                {m.works_error_title()}
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                onPress={() => void refetch()}
-              >
-                <HugeiconsIcon
-                  icon={RefreshIcon}
-                  size={15}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <span>{m.works_error_retry()}</span>
-              </Button>
-            </Card.Content>
-          </Card>
+          <ErrorState
+            message={m.works_error_title()}
+            onRetry={() => void refetch()}
+          />
         )}
 
         {/* Empty State */}
         {!isPending && !isError && works.length === 0 && (
-          <Card>
-            <Card.Content className="p-8 text-center">
-              <p className="text-sm text-muted">{m.works_empty()}</p>
-            </Card.Content>
-          </Card>
+          <EmptyState message={m.works_empty()} />
         )}
 
         {/* Editorial Z-Pattern Showcase */}

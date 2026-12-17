@@ -4,26 +4,30 @@ import { m } from '#/paraglide/messages'
 import { Separator, buttonVariants } from '@heroui/react'
 import { Link } from '@tanstack/react-router'
 
-function Hero() {
-  const specs = [
-    {
-      key: 'focus',
-      label: m.hero_spec_focus_label(),
-      value: m.hero_spec_focus_value(),
-    },
-    {
-      key: 'location',
-      label: m.hero_spec_location_label(),
-      value: m.hero_spec_location_value(),
-    },
-    {
-      key: 'stack',
-      label: m.hero_spec_stack_label(),
-      value: CORE_STACK.join(', '),
-      ltr: true,
-    },
-  ]
+const CORE_STACK_LABEL = CORE_STACK.join(', ')
 
+const SPECS = [
+  {
+    key: 'focus',
+    label: m.hero_spec_focus_label,
+    value: m.hero_spec_focus_value,
+    ltr: false,
+  },
+  {
+    key: 'location',
+    label: m.hero_spec_location_label,
+    value: m.hero_spec_location_value,
+    ltr: false,
+  },
+  {
+    key: 'stack',
+    label: m.hero_spec_stack_label,
+    value: () => CORE_STACK_LABEL,
+    ltr: true,
+  },
+] as const
+
+function Hero() {
   return (
     <Container>
       <div className="max-w-5xl">
@@ -60,14 +64,14 @@ function Hero() {
         </div>
 
         <dl className="divide-y divide-separator border-t border-separator lg:col-span-5 lg:border-t-0">
-          {specs.map((item) => (
+          {SPECS.map((item) => (
             <div
               key={item.key}
               className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3.5 first:pt-3.5 lg:first:pt-0"
             >
-              <dt className="text-sm text-muted">{item.label}</dt>
+              <dt className="text-sm text-muted">{item.label()}</dt>
               <dd className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-medium text-foreground">
-                <span dir={item.ltr ? 'ltr' : undefined}>{item.value}</span>
+                <span dir={item.ltr ? 'ltr' : undefined}>{item.value()}</span>
               </dd>
             </div>
           ))}

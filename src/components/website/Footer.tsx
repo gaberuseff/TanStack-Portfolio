@@ -1,20 +1,15 @@
 import { Container } from '#/components/layout'
-import { CONTACT, FOOTER_CONNECT_LINKS } from '#/config/constants'
+import { AvailabilityBadge } from '#/components/ui'
+import { CONTACT, FOOTER_CONNECT_LINKS, NAV_LINKS } from '#/config/constants'
 import { m } from '#/paraglide/messages'
 import { Separator } from '@heroui/react'
 import { ArrowUp02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Link } from '@tanstack/react-router'
-
-const currentYear = new Date().getFullYear()
+import Logo from './Logo'
 
 function Footer() {
-  const navLinks = [
-    { to: '/', label: m.nav_home() },
-    { to: '/projects', label: m.nav_projects() },
-    { to: '/about', label: m.nav_about() },
-    { to: '/contacts', label: m.nav_contact() },
-  ] as const
+  const currentYear = new Date().getFullYear()
 
   const handleBackToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -27,22 +22,11 @@ function Footer() {
           {/* Identity column */}
           <div className="space-y-4 lg:col-span-6">
             <div>
-              <Link
-                to="/"
-                className="inline-block rounded-xs font-display text-lg font-bold tracking-tight text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-              >
-                {m.brand_name()}
-              </Link>
+              <Logo />
               <p className="mt-1.5 text-sm text-muted">{m.footer_tagline()}</p>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 text-sm font-medium text-muted">
-              <span className="relative flex size-2" aria-hidden="true">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-spark opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-spark" />
-              </span>
-              <span>{m.footer_availability()}</span>
-            </div>
+            <AvailabilityBadge label={m.footer_availability()} />
 
             <div>
               <a
@@ -58,21 +42,19 @@ function Footer() {
           {/* Navigation & Connect columns */}
           <div className="grid grid-cols-2 gap-8 sm:gap-12 lg:col-span-6 lg:justify-items-end">
             <nav aria-label={m.footer_pages_heading()} className="min-w-28">
-              <h2 className="text-sm font-medium text-muted">
+              <p className="text-sm font-medium text-muted">
                 {m.footer_pages_heading()}
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5">
-                {navLinks.map((item) => (
+                {NAV_LINKS.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
                       activeOptions={{ exact: item.to === '/' }}
                       activeProps={{ className: 'text-accent' }}
-                      className="rounded-xs text-sm font-medium text-foreground transition-colors 
-                        hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 
-                        focus-visible:outline-focus"
+                      className="rounded-xs text-sm font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     >
-                      {item.label}
+                      {item.label()}
                     </Link>
                   </li>
                 ))}
@@ -80,9 +62,9 @@ function Footer() {
             </nav>
 
             <div className="min-w-28">
-              <h2 className="text-sm font-medium text-muted">
+              <p className="text-sm font-medium text-muted">
                 {m.footer_connect_heading()}
-              </h2>
+              </p>
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_CONNECT_LINKS.map((link) => (
                   <li key={link.label}>

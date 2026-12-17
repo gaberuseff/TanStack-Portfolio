@@ -2,27 +2,26 @@ import { Container } from '#/components/layout'
 import { PROFILE_IMAGE, RESUME_URL } from '#/config/constants'
 import { m } from '#/paraglide/messages'
 import { Card, Separator, buttonVariants } from '@heroui/react'
-import { Link } from '@tanstack/react-router'
+
+const PILLARS = [
+  {
+    key: 'architecture',
+    title: m.about_pillar_architecture_title,
+    description: m.about_pillar_architecture_desc,
+  },
+  {
+    key: 'ui',
+    title: m.about_pillar_ui_title,
+    description: m.about_pillar_ui_desc,
+  },
+  {
+    key: 'integration',
+    title: m.about_pillar_integration_title,
+    description: m.about_pillar_integration_desc,
+  },
+] as const
 
 function AboutPreview() {
-  const pillars = [
-    {
-      key: 'architecture',
-      title: m.about_pillar_architecture_title(),
-      description: m.about_pillar_architecture_desc(),
-    },
-    {
-      key: 'ui',
-      title: m.about_pillar_ui_title(),
-      description: m.about_pillar_ui_desc(),
-    },
-    {
-      key: 'integration',
-      title: m.about_pillar_integration_title(),
-      description: m.about_pillar_integration_desc(),
-    },
-  ]
-
   return (
     <Container>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
@@ -59,30 +58,24 @@ function AboutPreview() {
           <Separator />
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {pillars.map((pillar) => (
+            {PILLARS.map((pillar) => (
               <div key={pillar.key} className="space-y-1.5">
                 <h3 className="text-sm font-semibold text-foreground">
-                  {pillar.title}
+                  {pillar.title()}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted">
-                  {pillar.description}
+                  {pillar.description()}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              to="/about"
-              className={buttonVariants({ variant: 'outline', size: 'md' })}
-            >
-              {m.about_more_button()}
-            </Link>
+          <div className="pt-2">
             <a
               href={RESUME_URL}
               target="_blank"
               rel="noreferrer"
-              className={buttonVariants({ variant: 'ghost', size: 'md' })}
+              className={buttonVariants({ variant: 'outline', size: 'md' })}
             >
               {m.about_resume_button()}
             </a>

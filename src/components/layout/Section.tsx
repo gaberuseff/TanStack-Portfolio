@@ -28,7 +28,7 @@ const surfaces: Record<SectionSurface, string> = {
 
 export function Section({
   spacing = 'md',
-  size = 'default',
+  size = 'wide',
   surface = 'default',
   contained = true,
   containerClassName,

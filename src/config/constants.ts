@@ -1,5 +1,6 @@
+import logoImage from '#/assets/logo.webp'
 import profileImage from '#/assets/gaberusef.webp'
-import Logo from '#/assets/logo.webp'
+import { m } from '#/paraglide/messages'
 
 export interface QuickLink {
   label: string
@@ -8,7 +9,13 @@ export interface QuickLink {
 }
 
 export const PROFILE_IMAGE = profileImage
-export const BRAND_LOGO = Logo
+export const BRAND_LOGO = logoImage
+
+export const NAV_LINKS = [
+  { to: '/', label: m.nav_home },
+  { to: '/projects', label: m.nav_projects },
+  { to: '/contacts', label: m.nav_contact },
+] as const
 
 export const CORE_STACK = [
   'React',
@@ -32,6 +39,12 @@ export const SOCIAL_LINKS = {
   x: 'https://x.com/gaberuseff',
 } as const
 
+export const SOCIAL_PROFILES: QuickLink[] = [
+  { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, external: true },
+  { label: 'GitHub', href: SOCIAL_LINKS.github, external: true },
+  { label: 'X', href: SOCIAL_LINKS.x, external: true },
+]
+
 export const HERO_QUICK_LINKS: QuickLink[] = [
   { label: 'GitHub', href: SOCIAL_LINKS.github, external: true },
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, external: true },
@@ -40,8 +53,6 @@ export const HERO_QUICK_LINKS: QuickLink[] = [
 ]
 
 export const FOOTER_CONNECT_LINKS: QuickLink[] = [
-  { label: 'GitHub', href: SOCIAL_LINKS.github, external: true },
-  { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin, external: true },
-  { label: 'X', href: SOCIAL_LINKS.x, external: true },
+  ...SOCIAL_PROFILES,
   { label: 'Email', href: `mailto:${CONTACT.email}` },
 ]

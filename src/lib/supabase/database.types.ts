@@ -326,59 +326,56 @@ export type Database = {
       }
       works: {
         Row: {
-          bg_from: string | null
-          bg_to: string | null
           created_at: string
-          description_ar: string | null
-          description_en: string | null
-          features_ar: Json | null
-          features_en: Json | null
+          description_ar: string
+          description_en: string
+          features_ar: string[]
+          features_en: string[]
           id: string
           image: string | null
+          is_featured: boolean
           live_link: string | null
-          role: string | null
-          slug: string | null
+          slug: string
+          sort_order: number
           source_link: string | null
-          tech_stack: Json | null
-          title_ar: string | null
-          title_en: string | null
+          tech_stack: string[]
+          title_ar: string
+          title_en: string
         }
         ComputedFields: never
         Insert: {
-          bg_from?: string | null
-          bg_to?: string | null
           created_at?: string
-          description_ar?: string | null
-          description_en?: string | null
-          features_ar?: Json | null
-          features_en?: Json | null
+          description_ar: string
+          description_en: string
+          features_ar?: string[]
+          features_en?: string[]
           id?: string
           image?: string | null
+          is_featured?: boolean
           live_link?: string | null
-          role?: string | null
-          slug?: string | null
+          slug: string
+          sort_order?: number
           source_link?: string | null
-          tech_stack?: Json | null
-          title_ar?: string | null
-          title_en?: string | null
+          tech_stack?: string[]
+          title_ar: string
+          title_en: string
         }
         Update: {
-          bg_from?: string | null
-          bg_to?: string | null
           created_at?: string
-          description_ar?: string | null
-          description_en?: string | null
-          features_ar?: Json | null
-          features_en?: Json | null
+          description_ar?: string
+          description_en?: string
+          features_ar?: string[]
+          features_en?: string[]
           id?: string
           image?: string | null
+          is_featured?: boolean
           live_link?: string | null
-          role?: string | null
-          slug?: string | null
+          slug?: string
+          sort_order?: number
           source_link?: string | null
-          tech_stack?: Json | null
-          title_ar?: string | null
-          title_en?: string | null
+          tech_stack?: string[]
+          title_ar?: string
+          title_en?: string
         }
         Relationships: []
       }

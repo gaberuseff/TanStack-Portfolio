@@ -1,24 +1,34 @@
 import { Container } from '#/components/layout'
-import { CONTACT, FOOTER_CONNECT_LINKS } from '#/config/constants'
+import { AvailabilityBadge } from '#/components/ui'
+import { CONTACT, FOOTER_CONNECT_LINKS, NAV_LINKS } from '#/config/constants'
 import { m } from '#/paraglide/messages'
 import { Button, Separator } from '@heroui/react'
 import { Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import LanguageSwitcher from './LanguageSwitcher'
-import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
+import ThemeToggle from './ThemeToggle'
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  const navLinks = [
-    { to: '/', label: m.nav_home() },
-    { to: '/projects', label: m.nav_projects() },
-    { to: '/about', label: m.nav_about() },
-    { to: '/contacts', label: m.nav_contact() },
-  ] as const
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isMenuOpen])
 
   const closeMenu = () => setIsMenuOpen(false)
 
@@ -32,7 +42,7 @@ function Header() {
             aria-label={m.nav_primary_label()}
             className="hidden items-center gap-7 md:flex"
           >
-            {navLinks.map((item) => (
+            {NAV_LINKS.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -40,7 +50,7 @@ function Header() {
                 activeProps={{ className: 'text-accent' }}
                 className="rounded-xs text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
-                {item.label}
+                {item.label()}
               </Link>
             ))}
           </nav>
@@ -80,7 +90,7 @@ function Header() {
               aria-label={m.nav_primary_label()}
               className="divide-y divide-separator"
             >
-              {navLinks.map((item) => (
+              {NAV_LINKS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
@@ -89,7 +99,7 @@ function Header() {
                   activeProps={{ className: 'text-accent' }}
                   className="block py-5 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
-                  {item.label}
+                  {item.label()}
                 </Link>
               ))}
             </nav>
@@ -98,13 +108,10 @@ function Header() {
               <Separator />
 
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 text-sm text-muted">
-                  <span
-                    className="size-2 rounded-full bg-spark"
-                    aria-hidden="true"
-                  />
-                  <span>{m.footer_availability()}</span>
-                </div>
+                <AvailabilityBadge
+                  label={m.footer_availability()}
+                  animated={false}
+                />
                 <div>
                   <a
                     href={`mailto:${CONTACT.email}`}

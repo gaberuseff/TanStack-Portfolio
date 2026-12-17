@@ -1,4 +1,5 @@
 import { Container } from '#/components/layout'
+import { AvailabilityBadge } from '#/components/ui'
 import { CONTACT } from '#/config/constants'
 import { m } from '#/paraglide/messages'
 import { Card, buttonVariants } from '@heroui/react'
@@ -13,13 +14,7 @@ function ContactCta() {
         <Card.Content className="p-6 sm:p-10 md:p-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="space-y-4 lg:col-span-7">
-              <div className="inline-flex items-center gap-2.5 text-sm font-medium text-muted">
-                <span className="relative flex size-2" aria-hidden="true">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-spark opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-2 rounded-full bg-spark" />
-                </span>
-                <span>{m.cta_availability()}</span>
-              </div>
+              <AvailabilityBadge label={m.cta_availability()} />
 
               <h2
                 id="contact-cta-heading"
